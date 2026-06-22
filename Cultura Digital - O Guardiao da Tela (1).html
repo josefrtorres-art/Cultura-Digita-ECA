@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Cultura Digital — O Guardião da Tela | EREM Professor Mário Sette</title>
+<meta name="description" content="Portal educacional sobre o Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/2025). Biblioteca, vídeos, podcasts, turmas e quiz interativo — EREM Professor Mário Sette.">
+<meta name="theme-color" content="#0a2472">
+<meta property="og:title" content="Cultura Digital — O Guardião da Tela">
+<meta property="og:description" content="Projeto educacional sobre cidadania e segurança digital, baseado na Lei nº 15.211/2025 (ECA Digital).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z' fill='%230a2472'/%3E%3Ctext x='50' y='62' font-family='Arial,sans-serif' font-weight='900' font-size='42' fill='%23ffc726' text-anchor='middle'%3EM7%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   CULTURA DIGITAL — O GUARDIÃO DA TELA
+   Identidade visual: Bandeira de Pernambuco
+   Azul profundo · Branco · Amarelo dourado · Vermelho vibrante
+   ============================================================ */
+
+:root{
+  /* --- Paleta Pernambuco --- */
+  --blue-deep:#0a1f5c;
+  --blue-mid:#13338f;
+  --blue-bright:#2952c4;
+  --gold:#ffc726;
+  --gold-soft:#ffe18a;
+  --red:#e63946;
+  --red-deep:#b3192a;
+  --white:#ffffff;
+  --ink:#0c1430;
+
+  /* --- Tema claro (padrão) --- */
+  --bg:#f3f5fb;
+  --bg-elev:#ffffff;
+  --bg-soft:#e8ecf8;
+  --text:#101633;
+  --text-muted:#525a7a;
+  --border:rgba(10,31,92,0.12);
+  --glass-bg:rgba(255,255,255,0.6);
+  --glass-border:rgba(255,255,255,0.45);
+  --shadow:0 10px 30px rgba(10,31,92,0.12);
+  --shadow-lg:0 24px 60px rgba(10,31,92,0.18);
+
+  --grad-hero: radial-gradient(circle at 20% 20%, #1c3aa6 0%, #0a1f5c 55%, #060f33 100%);
+  --grad-gold: linear-gradient(135deg, #ffd95e, #ffc726 55%, #e8a800);
+  --grad-red: linear-gradient(135deg, #ff5d6c, #e63946 60%, #a3121f);
+  --font-display: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+html.dark{
+  --bg:#070b1e;
+  --bg-elev:#0e1530;
+  --bg-soft:#121a3a;
+  --text:#eef1ff;
+  --text-muted:#a8b0d6;
+  --border:rgba(255,255,255,0.1);
+  --glass-bg:rgba(20,27,60,0.55);
+  --glass-border:rgba(255,255,255,0.08);
+  --shadow:0 10px 30px rgba(0,0,0,0.45);
+  --shadow-lg:0 24px 70px rgba(0,0,0,0.55);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+button{ background:none; border:none; color:inherit; }
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; line-height:1.15;}
+p{margin:0 0 1em;}
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:4px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+
+.container{ max-width:1240px; margin:0 auto; padding:0 24px; }
+.section{ padding:90px 0; position:relative; }
+.section-head{ text-align:center; max-width:780px; margin:0 auto 50px; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--blue-mid); background:var(--bg-soft); border:1px solid var(--border);
+  padding:7px 16px; border-radius:99px; margin-bottom:16px;
+}
+html.dark .eyebrow{ color:var(--gold); }
+.section-head h2{ font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800; color:var(--text); }
+.section-head .lead{ color:var(--text-muted); font-size:1.08rem; margin-top:14px; }
+
+/* ---------- Progress bar ---------- */
+#progressBar{
+  position:fixed; top:0; left:0; height:4px; width:0%;
+  background:var(--grad-gold); z-index:9999; transition:width .1s linear;
+}
+
+/* ---------- Header / Nav ---------- */
+header.site-header{
+  position:sticky; top:0; z-index:1000;
+  backdrop-filter:blur(16px) saturate(160%);
+  background:var(--glass-bg);
+  border-bottom:1px solid var(--glass-border);
+}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 24px; max-width:1240px; margin:0 auto; gap:16px;
+}
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand .school{ display:flex; flex-direction:column; }
+.brand .school small{ font-size:.66rem; letter-spacing:.08em; color:var(--text-muted); text-transform:uppercase; font-weight:700;}
+.brand .school strong{ font-size:.92rem; color:var(--text); font-family:var(--font-display); }
+
+.shield-logo{ width:46px; height:46px; flex-shrink:0; filter:drop-shadow(0 4px 10px rgba(10,31,92,.35)); }
+
+nav.main-nav{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+nav.main-nav button{
+  background:none; border:none; padding:9px 14px; border-radius:99px;
+  font-weight:600; font-size:.88rem; color:var(--text-muted);
+  display:flex; align-items:center; gap:6px; transition:.25s;
+}
+nav.main-nav button:hover{ background:var(--bg-soft); color:var(--text); }
+nav.main-nav button.active{ background:var(--blue-deep); color:#fff; box-shadow:var(--shadow); }
+
+.header-tools{ display:flex; align-items:center; gap:8px; }
+.icon-btn{
+  width:40px; height:40px; border-radius:50%; border:1px solid var(--border);
+  background:var(--bg-elev); display:flex; align-items:center; justify-content:center;
+  font-size:1.05rem; transition:.25s; color:var(--text);
+}
+.icon-btn:hover{ transform:translateY(-2px); box-shadow:var(--shadow); border-color:var(--gold); }
+.icon-btn.active{ background:var(--grad-gold); border-color:transparent; }
+
+.search-wrap{ position:relative; display:flex; align-items:center; }
+.search-wrap input{
+  width:0; opacity:0; padding:0; border:none; background:var(--bg-elev);
+  border-radius:99px; height:40px; transition:.3s; color:var(--text); font-size:.88rem;
+}
+.search-wrap.open input{ width:190px; opacity:1; padding:0 16px; border:1px solid var(--border); }
+
+.hamburger{ display:none; }
+
+@media (max-width:980px){
+  nav.main-nav{ display:none; position:fixed; inset:64px 0 0 0; background:var(--bg); flex-direction:column; align-items:stretch; padding:18px; gap:6px; overflow-y:auto; z-index:999;}
+  nav.main-nav.open{ display:flex; }
+  nav.main-nav button{ width:100%; justify-content:flex-start; padding:14px 18px; font-size:1rem; }
+  .hamburger{ display:flex; }
+  .search-wrap.open input{ width:130px; }
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative; min-height:92vh; display:flex; align-items:center;
+  background:var(--grad-hero); color:#fff; overflow:hidden;
+  padding-top:40px;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(255,199,38,.25), transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(230,57,70,.25), transparent 45%);
+}
+.hero-net{ position:absolute; inset:0; opacity:.35; pointer-events:none; }
+.hero-grid{ position:absolute; inset:-2px; background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size:46px 46px; mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%); }
+
+.hero-inner{ position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
+@media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; text-align:center; } .hero-shield-wrap{ order:-1; } }
+
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:.78rem;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
+  border:1px solid rgba(255,199,38,.4); padding:8px 18px; border-radius:99px;
+  background:rgba(255,199,38,.08); margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(2.3rem,5.4vw,4.1rem); font-weight:800; letter-spacing:-.01em;
+  margin-bottom:18px;
+}
+.hero h1 .accent{
+  background:var(--grad-gold); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.sub{ font-size:1.18rem; color:rgba(255,255,255,.82); max-width:560px; margin-bottom:32px; }
+@media (max-width:900px){ .hero p.sub{ margin-left:auto; margin-right:auto; } }
+
+.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+@media (max-width:900px){ .hero-actions{ justify-content:center; } }
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:15px 28px; border-radius:99px;
+  font-weight:700; font-size:.95rem; border:none; transition:.3s; white-space:nowrap;
+}
+.btn-primary{ background:var(--grad-gold); color:var(--blue-deep); box-shadow:0 10px 30px rgba(255,199,38,.35); }
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 16px 40px rgba(255,199,38,.45); }
+.btn-ghost{ background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.3); backdrop-filter:blur(6px); }
+.btn-ghost:hover{ background:rgba(255,255,255,.16); }
+.btn-solid{ background:var(--blue-deep); color:#fff; }
+.btn-solid:hover{ background:var(--blue-mid); transform:translateY(-2px); }
+.btn-red{ background:var(--grad-red); color:#fff; }
+
+.hero-stats{ display:flex; gap:28px; margin-top:42px; flex-wrap:wrap; }
+@media (max-width:900px){ .hero-stats{ justify-content:center; } }
+.hero-stats div strong{ display:block; font-size:1.7rem; font-family:var(--font-display); color:var(--gold); }
+.hero-stats div span{ font-size:.78rem; color:rgba(255,255,255,.7); }
+
+.hero-shield-wrap{ display:flex; justify-content:center; align-items:center; position:relative; }
+.hero-shield{ width:min(420px,80vw); height:auto; animation:floaty 6s ease-in-out infinite; }
+@keyframes floaty{ 0%,100%{ transform:translateY(0px);} 50%{ transform:translateY(-16px);} }
+.ring{ transform-origin:center; animation:spin 18s linear infinite; }
+.ring2{ animation-direction:reverse; animation-duration:26s; }
+@keyframes spin{ to{ transform:rotate(360deg);} }
+.pulse-dot{ animation:pulse 2.4s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{ opacity:.3; r:4;} 50%{ opacity:1; r:7;} }
+
+.scroll-cue{ position:absolute; bottom:26px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.7); font-size:.75rem; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:2;}
+.scroll-cue .chevron{ width:14px; height:14px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); animation:chevbounce 1.6s infinite; }
+@keyframes chevbounce{ 0%,100%{ opacity:.3; transform:translateY(0) rotate(45deg);} 50%{ opacity:1; transform:translateY(6px) rotate(45deg);} }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ---------- Apresentação / ECA Digital ---------- */
+.law-banner{
+  display:inline-flex; align-items:center; gap:10px; background:var(--grad-red); color:#fff;
+  padding:10px 20px; border-radius:99px; font-weight:700; font-size:.85rem; margin-bottom:18px;
+  box-shadow:0 8px 24px rgba(230,57,70,.3);
+}
+.law-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px; margin-top:46px; }
+.law-card{
+  background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius);
+  padding:28px; box-shadow:var(--shadow); transition:.35s;
+}
+.law-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--gold); }
+.law-card .ico{ width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:16px; }
+.law-card h3{ font-size:1.08rem; margin-bottom:10px; }
+.law-card p{ color:var(--text-muted); font-size:.92rem; margin:0; }
+
+.audience-row{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:50px; }
+.audience-chip{
+  flex:1 1 220px; max-width:280px; text-align:center; padding:26px 18px; border-radius:var(--radius);
+  background:var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter:blur(10px);
+}
+.audience-chip .em{ font-size:2.2rem; margin-bottom:10px; }
+.audience-chip h4{ font-size:1rem; margin-bottom:6px; }
+.audience-chip p{ font-size:.85rem; color:var(--text-muted); margin:0; }
+
+.timeline{ margin-top:54px; position:relative; padding-left:26px; border-left:3px solid var(--border); }
+.timeline-item{ position:relative; padding-bottom:32px; }
+.timeline-item:last-child{ padding-bottom:0; }
+.timeline-item::before{ content:""; position:absolute; left:-32.5px; top:2px; width:14px; height:14px; border-radius:50%; background:var(--grad-gold); box-shadow:0 0 0 5px var(--bg); }
+.timeline-item strong{ color:var(--blue-mid); font-family:var(--font-display); }
+html.dark .timeline-item strong{ color:var(--gold); }
+.timeline-item p{ color:var(--text-muted); margin:4px 0 0; font-size:.93rem; }
+
+/* ---------- Toolbar (filtros/busca por página) ---------- */
+.toolbar{
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center;
+  margin-bottom:42px; padding:14px; border-radius:99px; background:var(--bg-elev);
+  border:1px solid var(--border); box-shadow:var(--shadow); max-width:fit-content; margin-left:auto; margin-right:auto;
+}
+.toolbar input[type=text]{
+  border:none; background:var(--bg-soft); border-radius:99px; padding:10px 18px; min-width:200px; color:var(--text);
+}
+.chip-filter{
+  border:1px solid var(--border); background:var(--bg-soft); padding:9px 16px; border-radius:99px;
+  font-size:.82rem; font-weight:600; color:var(--text-muted); transition:.25s;
+}
+.chip-filter.active, .chip-filter:hover{ background:var(--blue-deep); color:#fff; border-color:var(--blue-deep); }
+
+/* ---------- Cards grid (livros / vídeos / podcasts) ---------- */
+.cards-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:28px; }
+.media-card{
+  position:relative; background:var(--bg-elev); border-radius:var(--radius); overflow:hidden;
+  border:1px solid var(--border); box-shadow:var(--shadow); transition:.4s; display:flex; flex-direction:column;
+}
+.media-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+.cover-wrap{ position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bg-soft); }
+.cover-wrap svg{ width:100%; height:100%; display:block; }
+.fav-btn{
+  position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%;
+  background:rgba(10,15,30,.55); border:1px solid rgba(255,255,255,.3); color:#fff; font-size:1rem;
+  display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); z-index:3; transition:.25s;
+}
+.fav-btn.active{ background:var(--grad-red); }
+.media-type-badge{
+  position:absolute; top:10px; left:10px; background:rgba(10,15,30,.6); color:#fff; font-size:.66rem;
+  font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 11px; border-radius:99px; z-index:3;
+}
+.media-body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.media-body h3{ font-size:1rem; line-height:1.3; }
+.media-body p.desc{ font-size:.84rem; color:var(--text-muted); flex:1; margin:0; }
+.media-actions{ display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; }
+.media-actions a, .media-actions button{
+  flex:1; text-align:center; padding:10px 12px; border-radius:99px; font-size:.8rem; font-weight:700; border:none;
+}
+.action-primary{ background:var(--blue-deep); color:#fff; }
+.action-primary:hover{ background:var(--blue-mid); }
+.action-ghost{ background:var(--bg-soft); color:var(--text); border:1px solid var(--border) !important; }
+.action-ghost:hover{ background:var(--bg-elev); }
+
+/* ---------- Player embed panel ---------- */
+.embed-panel{ padding:0 18px 18px; }
+.embed-panel iframe{ width:100%; aspect-ratio:16/9; border:0; border-radius:var(--radius-sm); background:#000; }
+.podcast-iframe{ aspect-ratio:1/1; max-height:230px; }
+
+/* ---------- Modal viewer (PDF / vídeo tela cheia) ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(5,8,20,.85); backdrop-filter:blur(6px); z-index:5000;
+  display:none; align-items:center; justify-content:center; padding:30px;
+}
+.modal-overlay.show{ display:flex; }
+.modal-box{ background:var(--bg-elev); border-radius:var(--radius); width:min(900px,100%); max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:var(--shadow-lg); }
+.modal-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--border); }
+.modal-head h3{ font-size:1rem; }
+.modal-close{ background:var(--bg-soft); border:none; width:34px; height:34px; border-radius:50%; font-size:1.1rem; color:var(--text); }
+.modal-body{ flex:1; overflow:auto; }
+.modal-body iframe{ width:100%; height:75vh; border:0; }
+
+/* ---------- Turmas ---------- */
+.turmas-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:16px; }
+.turma-tile{
+  background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius);
+  padding:24px 14px; text-align:center; box-shadow:var(--shadow); transition:.3s;
+}
+.turma-tile:hover{ transform:translateY(-6px); border-color:var(--gold); box-shadow:var(--shadow-lg); }
+.turma-tile .badge-ano{
+  display:inline-flex; width:54px; height:54px; border-radius:50%; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:800; font-size:1.2rem; color:#fff; margin-bottom:10px;
+}
+.turma-tile h4{ font-size:.96rem; }
+.turma-tile span{ font-size:.74rem; color:var(--text-muted); }
+
+.turma-page-banner{
+  border-radius:var(--radius); overflow:hidden; position:relative; padding:54px 36px; margin-bottom:46px;
+  background:var(--grad-hero); color:#fff; display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+}
+.turma-page-banner h2{ font-size:clamp(1.6rem,3.6vw,2.3rem); }
+.turma-page-banner p{ color:rgba(255,255,255,.8); margin:6px 0 0; }
+.back-link{ display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.85rem; color:var(--blue-mid); margin-bottom:18px; background:none; border:none; padding:0; cursor:pointer; }
+html.dark .back-link{ color:var(--gold); }
+
+/* ---------- Quiz ---------- */
+.quiz-shell{ max-width:760px; margin:0 auto; background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-lg); padding:36px; }
+.quiz-progress-track{ height:10px; border-radius:99px; background:var(--bg-soft); overflow:hidden; margin-bottom:28px; }
+.quiz-progress-fill{ height:100%; background:var(--grad-gold); width:0%; transition:width .4s ease; }
+.quiz-meta{ display:flex; justify-content:space-between; font-size:.8rem; color:var(--text-muted); margin-bottom:14px; font-weight:700; }
+.quiz-question{ font-size:1.18rem; font-weight:700; margin-bottom:22px; }
+.quiz-options{ display:flex; flex-direction:column; gap:12px; }
+.quiz-opt{
+  text-align:left; padding:16px 18px; border-radius:14px; border:2px solid var(--border); background:var(--bg-soft);
+  font-size:.95rem; color:var(--text); transition:.2s; display:flex; gap:12px; align-items:center;
+}
+.quiz-opt:hover{ border-color:var(--blue-mid); }
+.quiz-opt .letter{ width:28px; height:28px; border-radius:50%; background:var(--bg-elev); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.8rem; flex-shrink:0; border:1px solid var(--border);}
+.quiz-opt.correct{ border-color:#2ea043; background:rgba(46,160,67,.12); }
+.quiz-opt.wrong{ border-color:var(--red); background:rgba(230,57,70,.12); }
+.quiz-nav{ display:flex; justify-content:space-between; margin-top:28px; }
+.quiz-start, .quiz-result{ text-align:center; }
+.quiz-result .score-circle{
+  width:160px; height:160px; border-radius:50%; margin:0 auto 22px; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; background:var(--grad-gold); color:var(--blue-deep); box-shadow:var(--shadow-lg);
+}
+.score-circle strong{ font-size:2.2rem; font-family:var(--font-display); }
+.score-circle span{ font-size:.72rem; font-weight:700; }
+.medal-row{ display:flex; gap:16px; justify-content:center; margin:26px 0; flex-wrap:wrap; }
+.medal{ width:120px; padding:18px 10px; border-radius:16px; background:var(--bg-soft); opacity:.35; transition:.4s; }
+.medal.earned{ opacity:1; background:var(--bg-elev); box-shadow:var(--shadow); transform:scale(1.05); }
+.medal .em{ font-size:2.4rem; }
+.medal p{ font-size:.72rem; font-weight:700; margin:6px 0 0; }
+#certNameInput{ padding:12px 16px; border-radius:99px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); width:240px; text-align:center; }
+
+/* ---------- Gamificação fora do quiz ---------- */
+.gamif-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
+.gamif-card{ background:var(--bg-elev); border:1px solid var(--border); border-radius:var(--radius); padding:30px; text-align:center; box-shadow:var(--shadow); }
+.gamif-card .em{ font-size:3rem; margin-bottom:14px; }
+.gamif-card h3{ font-size:1.05rem; margin-bottom:8px; }
+.gamif-card p{ font-size:.85rem; color:var(--text-muted); margin:0; }
+
+/* ---------- Footer ---------- */
+footer{ background:var(--blue-deep); color:rgba(255,255,255,.85); padding:60px 0 26px; margin-top:60px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:36px; }
+@media (max-width:760px){ .footer-grid{ grid-template-columns:1fr; } }
+footer h4{ color:#fff; font-size:.95rem; margin-bottom:14px; }
+footer ul li{ margin-bottom:8px; }
+footer ul li button, footer ul li a{
+  color:rgba(255,255,255,.78); font-size:.88rem;
+  background:none; border:none; padding:6px 0; margin:0; text-align:left;
+  font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+  width:auto; -webkit-appearance:none; appearance:none; transition:.2s; cursor:pointer;
+}
+footer ul li button:hover, footer ul li a:hover{ color:var(--gold); transform:translateX(3px); }
+footer ul li button:focus-visible, footer ul li a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,.12); padding-top:22px; text-align:center; font-size:.78rem; color:rgba(255,255,255,.55); }
+.footer-brand{ display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+
+/* ---------- Back to top ---------- */
+#backToTop{
+  position:fixed; bottom:26px; right:26px; width:50px; height:50px; border-radius:50%; border:none;
+  background:var(--grad-gold); color:var(--blue-deep); font-size:1.2rem; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:.35s; z-index:900;
+}
+#backToTop.show{ opacity:1; pointer-events:auto; }
+
+/* ---------- Toast ---------- */
+#toast{
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff;
+  padding:13px 24px; border-radius:99px; font-size:.85rem; font-weight:600; z-index:6000; opacity:0; transition:.3s; box-shadow:var(--shadow-lg);
+}
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- Pages visibility ---------- */
+.page{ display:none; }
+.page.active{ display:block; animation:fadein .5s ease; }
+@keyframes fadein{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+.empty-state{ text-align:center; padding:60px 20px; color:var(--text-muted); }
+.empty-state .em{ font-size:2.6rem; margin-bottom:10px; }
+
+.skip-link{ position:absolute; left:-999px; top:0; background:var(--gold); color:var(--ink); padding:10px 18px; z-index:99999; border-radius:0 0 8px 0; font-weight:700;}
+.skip-link:focus{ left:0; }
+
+@media print{ header, footer, #backToTop, .toolbar{ display:none !important; } }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+<div id="progressBar"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="shield-logo" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#0a1f5c"/>
+        <path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="none" stroke="#ffc726" stroke-width="2.5"/>
+        <text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text>
+      </svg>
+      <div class="school">
+        <small>EREM Professor Mário Sette</small>
+        <strong>Cultura Digital · O Guardião da Tela</strong>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <button data-page="inicio" class="active">🏠 Início</button>
+      <button data-page="biblioteca">📚 Biblioteca Digital</button>
+      <button data-page="videos">🎥 Vídeos Educativos</button>
+      <button data-page="podcasts">🎙 Podcasts</button>
+      <button data-page="turmas">🏫 Turmas</button>
+      <button data-page="interativa">🎮 Área Interativa</button>
+    </nav>
+
+    <div class="header-tools">
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="globalSearch" placeholder="Buscar conteúdo..." aria-label="Buscar conteúdo">
+        <button class="icon-btn" id="searchToggle" aria-label="Abrir busca">🔎</button>
+      </div>
+      <button class="icon-btn" id="favToggleBtn" aria-label="Ver favoritos" title="Favoritos">❤️</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar tema claro/escuro" title="Modo claro/escuro">🌙</button>
+      <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= PÁGINA: INÍCIO ================= -->
+<section class="page active" id="page-inicio">
+
+  <!-- HERO -->
+  <div class="hero" id="heroSection">
+    <div class="hero-grid" id="heroGrid"></div>
+    <svg class="hero-net" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#ffffff" stroke-width="1">
+        <line x1="50" y1="80" x2="220" y2="180"/><line x1="220" y1="180" x2="120" y2="320"/>
+        <line x1="220" y1="180" x2="400" y2="120"/><line x1="400" y1="120" x2="600" y2="220"/>
+        <line x1="600" y1="220" x2="740" y2="120"/><line x1="600" y1="220" x2="680" y2="380"/>
+        <line x1="120" y1="320" x2="280" y2="430"/><line x1="280" y1="430" x2="500" y2="470"/>
+        <line x1="500" y1="470" x2="680" y2="380"/>
+      </g>
+      <g fill="#ffc726">
+        <circle class="pulse-dot" cx="50" cy="80" r="4"/><circle class="pulse-dot" cx="220" cy="180" r="5" style="animation-delay:.3s"/>
+        <circle class="pulse-dot" cx="400" cy="120" r="4" style="animation-delay:.6s"/><circle class="pulse-dot" cx="600" cy="220" r="5" style="animation-delay:.9s"/>
+        <circle class="pulse-dot" cx="740" cy="120" r="4" style="animation-delay:1.2s"/><circle class="pulse-dot" cx="120" cy="320" r="5" style="animation-delay:.4s"/>
+        <circle class="pulse-dot" cx="280" cy="430" r="4" style="animation-delay:.7s"/><circle class="pulse-dot" cx="500" cy="470" r="5" style="animation-delay:1s"/>
+        <circle class="pulse-dot" cx="680" cy="380" r="4" style="animation-delay:1.3s"/>
+      </g>
+    </svg>
+
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-eyebrow">🛡️ Lei nº 15.211/2025 · Estatuto Digital da Criança e do Adolescente</div>
+        <h1>Cultura Digital <span class="accent">"O Guardião da Tela"</span></h1>
+        <p class="sub">Um portal educacional criado pelos alunos da EREM Professor Mário Sette para ensinar, com leveza e protagonismo, o que é o ECA Digital e como navegar no mundo conectado com segurança e consciência.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goTo('biblioteca')">📚 Explorar a Biblioteca</button>
+          <button class="btn btn-ghost" onclick="goTo('interativa')">🎮 Fazer o Quiz</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statLivros">0</strong><span>Livros digitais</span></div>
+          <div><strong id="statVideos">0</strong><span>Vídeos educativos</span></div>
+          <div><strong id="statTurmas">0</strong><span>Turmas participantes</span></div>
+          <div><strong id="statGibis">0</strong><span>Gibis produzidos</span></div>
+        </div>
+      </div>
+
+      <div class="hero-shield-wrap" id="parallaxShield">
+        <svg class="hero-shield" viewBox="0 0 400 400" aria-hidden="true">
+          <g class="ring" transform="translate(200,200)">
+            <circle r="170" fill="none" stroke="#ffc726" stroke-width="1.4" stroke-dasharray="4 10" opacity=".5"/>
+          </g>
+          <g class="ring ring2" transform="translate(200,200)">
+            <circle r="140" fill="none" stroke="#e63946" stroke-width="1.2" stroke-dasharray="2 8" opacity=".4"/>
+          </g>
+          <path d="M200 40 L335 90 V200 C335 290 280 340 200 365 C120 340 65 290 65 200 V90 Z" fill="url(#shieldGrad)" stroke="#ffc726" stroke-width="3"/>
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1c3aa6"/><stop offset="55%" stop-color="#0a1f5c"/><stop offset="100%" stop-color="#060f33"/>
+            </linearGradient>
+          </defs>
+          <text x="200" y="222" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="86" fill="#ffc726" text-anchor="middle">M7</text>
+          <path d="M150 145 a50 50 0 0 1 100 0" fill="none" stroke="#e63946" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+          <circle cx="150" cy="145" r="6" fill="#e63946"/><circle cx="250" cy="145" r="6" fill="#e63946"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>role para descobrir</span><span class="chevron"></span></div>
+  </div>
+
+  <!-- APRESENTAÇÃO ECA DIGITAL -->
+  <section class="section" id="apresentacao">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="law-banner">📜 Conheça a Lei</span>
+        <h2>O que é o ECA Digital?</h2>
+        <p class="lead">A Lei nº 15.211, de 17 de setembro de 2025 — também chamada de <strong>Estatuto Digital da Criança e do Adolescente</strong> — é a primeira grande lei brasileira voltada exclusivamente à proteção de crianças e adolescentes nos ambientes digitais. Ela passa a valer em todo o país a partir de 17 de março de 2026.</p>
+      </div>
+
+      <div class="law-grid">
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--grad-gold);">🧒</div>
+          <h3>Por que ela existe</h3>
+          <p>Crianças e adolescentes estão cada vez mais cedo conectados — em redes sociais, jogos e aplicativos. A lei nasce para colocar o <strong>melhor interesse da criança em primeiro lugar</strong> sempre que uma tecnologia for usada ou criada para esse público.</p>
+        </div>
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--grad-red); color:#fff;">🔒</div>
+          <h3>Privacidade em primeiro lugar</h3>
+          <p>Aplicativos e plataformas usadas por menores devem vir, por padrão, com as configurações de privacidade <strong>mais protetivas possíveis</strong> — sem precisar que ninguém mude nada manualmente.</p>
+        </div>
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--blue-deep); color:#fff;">🆔</div>
+          <h3>Verificação de idade séria</h3>
+          <p>Não basta clicar em "tenho mais de 18 anos". A lei proíbe a <strong>autodeclaração</strong> como único mecanismo e exige formas confiáveis de checar a idade antes de liberar conteúdos impróprios.</p>
+        </div>
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--grad-gold);">👨‍👩‍👧</div>
+          <h3>Supervisão parental garantida</h3>
+          <p>Pais e responsáveis ganham o direito de ver e ajustar configurações de privacidade, restringir compras, controlar tempo de tela e saber com quem o filho conversa on-line.</p>
+        </div>
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--grad-red); color:#fff;">🎰</div>
+          <h3>Fim das caixas de recompensa</h3>
+          <p>Jogos voltados a esse público não podem mais oferecer <em>loot boxes</em> — itens surpresa comprados sem saber o que vem dentro, prática associada a comportamentos compulsivos.</p>
+        </div>
+        <div class="law-card reveal">
+          <div class="ico" style="background:var(--blue-deep); color:#fff;">📢</div>
+          <h3>Publicidade sem perfilamento</h3>
+          <p>É proibido usar os dados de comportamento de uma criança para <strong>perfilar</strong> e bombardeá-la com anúncios direcionados, inclusive técnicas de análise emocional, realidade aumentada e virtual com esse fim.</p>
+        </div>
+      </div>
+
+      <div class="audience-row">
+        <div class="audience-chip reveal"><div class="em">🎓</div><h4>Para alunos</h4><p>Entender seus direitos on-line e como pedir ajuda quando algo parecer errado.</p></div>
+        <div class="audience-chip reveal"><div class="em">👪</div><h4>Para famílias</h4><p>Ferramentas reais de supervisão parental, em português, fáceis de usar.</p></div>
+        <div class="audience-chip reveal"><div class="em">🍎</div><h4>Para professores</h4><p>Conteúdo pronto para trabalhar cidadania digital em sala de aula.</p></div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item"><strong>17 de setembro de 2025</strong><p>A Lei nº 15.211 é sancionada, criando o Estatuto Digital da Criança e do Adolescente.</p></div>
+        <div class="timeline-item"><strong>17 de março de 2026</strong><p>A lei entra oficialmente em vigor em todo o território nacional.</p></div>
+        <div class="timeline-item"><strong>Fiscalização contínua</strong><p>Uma autoridade administrativa autônoma passa a fiscalizar o cumprimento da lei e pode aplicar advertências, multas e até suspender atividades de empresas que descumprirem as regras.</p></div>
+        <div class="timeline-item"><strong>Agora</strong><p>É a vez da escola e da comunidade: conhecer a lei é o primeiro passo para vivê-la — por isso este projeto existe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉVIA BIBLIOTECA -->
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Guia Definitivo</span>
+        <h2>Entenda o Estatuto Digital em profundidade</h2>
+        <p class="lead">Livros, vídeos e podcasts produzidos para descomplicar a Lei nº 15.211/2025.</p>
+      </div>
+      <div class="cards-grid" id="previewGrid"></div>
+      <div style="text-align:center; margin-top:36px;">
+        <button class="btn btn-solid" onclick="goTo('biblioteca')">Ver biblioteca completa →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMIFICAÇÃO -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Gamificação</span>
+        <h2>Suba de nível como guardião(ã) digital</h2>
+        <p class="lead">Complete o quiz na Área Interativa e conquiste suas medalhas.</p>
+      </div>
+      <div class="gamif-grid">
+        <div class="gamif-card reveal"><div class="em">🥉</div><h3>Explorador Digital</h3><p>Para quem está começando a entender seus direitos on-line. Acerte 50% ou mais do quiz.</p></div>
+        <div class="gamif-card reveal"><div class="em">🥈</div><h3>Guardião Digital</h3><p>Para quem já sabe se proteger e proteger os colegas. Acerte 75% ou mais do quiz.</p></div>
+        <div class="gamif-card reveal"><div class="em">🥇</div><h3>Mestre da Cidadania Digital</h3><p>Domínio completo do ECA Digital. Acerte 90% ou mais e baixe seu certificado virtual.</p></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= PÁGINA: BIBLIOTECA ================= -->
+<section class="page" id="page-biblioteca">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <svg class="shield-logo" style="margin:0 auto 14px;" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#0a1f5c"/><text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text></svg>
+        <span class="eyebrow">📚 Biblioteca Digital</span>
+        <h2>Guia Definitivo para Entender o Estatuto Digital da Criança e do Adolescente</h2>
+        <p class="lead">Leia on-line ou baixe os livros digitais produzidos para o projeto.</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="bibSearch" placeholder="🔎 Buscar livro...">
+      </div>
+      <div class="cards-grid" id="bibliotecaGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA: VÍDEOS ================= -->
+<section class="page" id="page-videos">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <svg class="shield-logo" style="margin:0 auto 14px;" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#0a1f5c"/><text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text></svg>
+        <span class="eyebrow">🎥 Vídeos Educativos</span>
+        <h2>ECA Digital Descomplicado — Guia Definitivo em Vídeos</h2>
+        <p class="lead">Assista, baixe ou veja em tela cheia.</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="vidSearch" placeholder="🔎 Buscar vídeo...">
+      </div>
+      <div class="cards-grid" id="videosGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA: PODCASTS ================= -->
+<section class="page" id="page-podcasts">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <svg class="shield-logo" style="margin:0 auto 14px;" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#0a1f5c"/><text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text></svg>
+        <span class="eyebrow">🎙 Podcasts</span>
+        <h2>Estatuto Digital: Série Completa de Podcasts Explicativos</h2>
+        <p class="lead">Ouça enquanto estuda, anda ou relaxa.</p>
+      </div>
+      <div class="cards-grid" id="podcastsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA: TURMAS (lista) ================= -->
+<section class="page" id="page-turmas">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">🏫 Turmas</span>
+        <h2>Gibis produzidos pelos alunos</h2>
+        <p class="lead">Cada turma criou histórias em quadrinhos sobre cidadania e proteção digital. Escolha a sua turma.</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="turmaSearch" placeholder="🔎 Buscar turma...">
+      </div>
+      <div class="turmas-grid" id="turmasGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA: TURMA INDIVIDUAL ================= -->
+<section class="page" id="page-turma-detalhe">
+  <div class="section">
+    <div class="container">
+      <button class="back-link" onclick="goTo('turmas')">← Voltar para Turmas</button>
+      <div class="turma-page-banner" id="turmaBanner">
+        <svg class="shield-logo" style="width:64px;height:64px;" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#ffffff" opacity=".15"/><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="none" stroke="#ffc726" stroke-width="2.5"/><text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text></svg>
+        <div>
+          <h2 id="turmaTitulo">Turma</h2>
+          <p id="turmaSubtitulo">Galeria de gibis</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="turmaGibisGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PÁGINA: ÁREA INTERATIVA ================= -->
+<section class="page" id="page-interativa">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">🎮 Área Interativa</span>
+        <h2>Quiz: Você é um Guardião da Tela?</h2>
+        <p class="lead">20 perguntas sobre a Lei nº 15.211/2025. Correção automática, pontuação e certificado virtual.</p>
+      </div>
+
+      <div class="quiz-shell" id="quizShell">
+        <!-- conteúdo gerado via JS -->
+      </div>
+
+      <div class="gamif-grid" style="margin-top:60px;">
+        <div class="gamif-card reveal"><div class="em">🥉</div><h3>Explorador Digital</h3><p>50% de acertos ou mais.</p></div>
+        <div class="gamif-card reveal"><div class="em">🥈</div><h3>Guardião Digital</h3><p>75% de acertos ou mais.</p></div>
+        <div class="gamif-card reveal"><div class="em">🥇</div><h3>Mestre da Cidadania Digital</h3><p>90% de acertos ou mais.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAVORITOS ================= -->
+<section class="page" id="page-favoritos">
+  <div class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">❤️ Favoritos</span>
+        <h2>Seus conteúdos salvos</h2>
+        <p class="lead">Itens marcados com o coração aparecem aqui — salvos neste navegador.</p>
+      </div>
+      <div class="cards-grid" id="favoritosGrid"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= MODAL VIEWER ================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Visualizar</h3>
+      <button class="modal-close" id="modalCloseBtn" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<button id="backToTop" aria-label="Voltar ao topo">↑</button>
+<div id="toast" role="status"></div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="shield-logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="#ffffff" opacity=".1"/><path d="M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z" fill="none" stroke="#ffc726" stroke-width="2.5"/><text x="50" y="63" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="40" fill="#ffc726" text-anchor="middle">M7</text></svg>
+          <strong>EREM Professor Mário Sette</strong>
+        </div>
+        <p style="max-width:340px; font-size:.88rem;">Produzido pelos alunos dos 1º e 2º anos da EREM Professor Mário Sette. Projeto Cultura Digital: "O Guardião da Tela", inspirado na Lei nº 15.211/2025 — Estatuto Digital da Criança e do Adolescente.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><button onclick="goTo('inicio')">Início</button></li>
+          <li><button onclick="goTo('biblioteca')">Biblioteca Digital</button></li>
+          <li><button onclick="goTo('videos')">Vídeos Educativos</button></li>
+          <li><button onclick="goTo('podcasts')">Podcasts</button></li>
+          <li><button onclick="goTo('turmas')">Turmas</button></li>
+          <li><button onclick="goTo('interativa')">Área Interativa</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sobre a Lei</h4>
+        <ul>
+          <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm" target="_blank" rel="noopener">Texto oficial da Lei nº 15.211/2025</a></li>
+          <li><span>Sanção: 17/09/2025</span></li>
+          <li><span>Vigência: 17/03/2026</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Todos os direitos reservados © <span id="yearNow"></span> — Projeto Cultura Digital "O Guardião da Tela" · EREM Professor Mário Sette
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CULTURA DIGITAL — O GUARDIÃO DA TELA — APP JS
+   Organizado em módulos: dados, util, render, navegação,
+   busca/filtros, favoritos, quiz, tema, PWA leve.
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------------------------------------------------------
+   1) DADOS DO PROJETO
+--------------------------------------------------------- */
+function drive(id){
+  return {
+    id:id,
+    preview:`https://drive.google.com/file/d/${id}/preview`,
+    download:`https://drive.google.com/uc?export=download&id=${id}`,
+    view:`https://drive.google.com/file/d/${id}/view`
+  };
+}
+
+const LIVROS = [
+  { id:"liv1", titulo:"O ECA Digital", resumo:"Uma introdução acessível à nova lei que protege crianças e adolescentes no mundo digital, explicando seus principais fundamentos.", drive:drive("1MQh0JBWz9iJqT65dbkCzsBNOpd3aS9Pl") },
+  { id:"liv2", titulo:"Estatuto Digital da Criança e do Adolescente — Lei nº 15.211", resumo:"O guia completo sobre cada capítulo da Lei nº 15.211/2025, do conceito de melhor interesse às sanções previstas.", drive:drive("11W8xM6oc3e0vv99550dnoi8bT2FxVgnC") },
+  { id:"liv3", titulo:"Tela Segura", resumo:"Dicas práticas de segurança digital para o dia a dia de quem estuda, joga e se conecta com os amigos on-line.", drive:drive("1oI-7yR3nysHZBCOk1syIXDCEGO7bYP7S") },
+];
+
+const VIDEOS = [
+  { id:"vid1", titulo:"O Guardião da Tela", desc:"Curta-metragem educativo sobre como proteger sua identidade e privacidade na internet.", drive:drive("1wvDt0nU-dTf2wIBqa5wpIk5wXH7CMm7N") },
+  { id:"vid2", titulo:"O Escudo Digital", desc:"Uma jornada visual sobre as ferramentas de supervisão parental criadas pela Lei nº 15.211/2025.", drive:drive("1_Xi5-gDVNLztojJMoS2ZtFIS-M03Gdj2") },
+  { id:"vid3", titulo:"Tela Segura", desc:"Boas práticas para reconhecer riscos on-line e saber a quem pedir ajuda.", drive:drive("134z9dAlG9ItoLYPw9MYe3wYVNW4njm9O") },
+];
+
+const PODCASTS = [
+  { id:"pod1", titulo:"Contra o Vício Digital Infantil", desc:"Uma conversa sobre uso compulsivo de telas e como a nova lei busca evitar esse problema.", drive:drive("17pZgQcXzAhneje10TTFnwaMm23OGNWZm") },
+  { id:"pod2", titulo:"Tela Segura", desc:"Episódio dedicado a hábitos seguros de navegação para crianças e adolescentes.", drive:drive("1J6m6AMwo6G5U-WcwLLGqlyoIvMZL6Vna") },
+];
+
+const TURMAS = {
+  "1ano-a":{ nome:"1º Ano A", ids:["1-3FVywDe5PRd7zo-0a5eZkK0RYQ7SUjc","1ZnsuwCmVdA97vvlmu-pcdaR1z6DzLIuY","1THF_WiuOKQeHrukZDv_t6g2p45YKs8r8","1rJUmX8mw1eRansEYvyU3zVarPXioBplR"] },
+  "1ano-b":{ nome:"1º Ano B", ids:["1hQgE4K_yARWs6RfQv2XVRhmJfqbRUR-d","1rZOnJeeRXJRvHyQGS1zWIFPg3dJzRoI_"] },
+  "1ano-c":{ nome:"1º Ano C", ids:["1wIWCs-k79OG9bbZMhp4mDoTCvG-K45wx","1J-SnbYxkMn4BZa6uxyUePgmuM69OR_9T","1hVhUsMKtHWOB0PorD69I19Andmmq1IZc","1ruGUXD_e8Wu3GykEVHlGxfsvxGzuvS9i"] },
+  "1ano-d":{ nome:"1º Ano D", ids:["1aDI9Q_QsKNxA1Vmh35cSe_VsFL4rWAAe","1XuhOcz1v1-gESlqW36cuRphcnSf5uQBf"] },
+  "1ano-e":{ nome:"1º Ano E", ids:["1iBe-EWIvywCHEY_UsgYOCfv52FpdBW_B","1N000ty9GTep4PlWE-PNlhq0qxWK_5nOI","1E0uLxFJ3G2qD860LNmjgC-_3S2JuDD5M"] },
+  "1ano-f":{ nome:"1º Ano F", ids:["1iBe-EWIvywCHEY_UsgYOCfv52FpdBW_B","1hXVuFbBs-wmsGshGFoP8t0zlmo7Pk4qr","1Dvf3uxe6TM3IX_j0hbdOpm6UuLPQXwcC"] },
+  "1ano-g":{ nome:"1º Ano G", ids:["1UioqvzKJkmMfqSH-hO6-6zm9fpOQAyZK","1y24vOfETkmkC1t2QMKj3laVfnhXpx_Os","1Z0xxgMFZ-CpVzQh2xi2Rxu7GCPlH_rur"] },
+  "2ano-a":{ nome:"2º Ano A", ids:["1JdaRNtJPdBeYOaKhaDrqh_GyEPzInr1h","15rewF5SyZlYd9OO1UIoVwiq6WDqJtaxk"] },
+  "2ano-b":{ nome:"2º Ano B", ids:["1w0Ly3BGF8DTO2Lc3RDSXsh68yNOTz0_A","1EYcgxX-5pyFu8id_S6WwTbA7i8qxgu2T","1hCopjey-O60E_zkh15YgBOxxqyGBiLJv"] },
+  "2ano-c":{ nome:"2º Ano C", ids:["1RkBAY7PpUlfgj1veFlyhItY1sKFFIfSQ","15hJXK0l9fV9u7NZ-ONxrfZDXSyDJuX3-","1T-G8gYlgwsyA_1x8_4fmsfhPQj23htc_","1gQlxaErMq_mOC30FHhLoY9GzErmsh8Jb"] },
+  "2ano-d":{ nome:"2º Ano D", ids:["1PDqKJefAjCBcFtC1OtMh9Fy1PL6jisq4","1baG9zXvC3LWr80MN1kKu4GsqsNMq0kgb"] },
+  "2ano-e":{ nome:"2º Ano E", ids:["14-99_BlyzdZIDk21ndtibHSyeHY4-SpW","1ycQiM3JJbRC8NCJLXOY77rOs7l3fUmEP","12gqFOoUC-gOAFu3AVnHcIj5gFkvn1xJ6"] },
+};
+
+const TURMA_NAMES_GIBI = ["Sentinelas da Rede","O Mistério do Perfil Falso","Escudo Contra o Cyberbullying","A Senha Perdida","Operação Privacidade","Heróis do Wi-Fi","O Vírus da Desinformação","Missão Tempo de Tela","A Liga dos Guardiões Digitais","Alerta Vermelho On-line","O Código da Confiança","Conectados com Consciência"];
+
+// 20 perguntas — Quiz sobre a Lei nº 15.211/2025 (ECA Digital)
+const QUIZ = [
+  { q:"Qual é o nome oficial dado pela Lei nº 15.211/2025?", op:["Marco Civil da Internet","Estatuto Digital da Criança e do Adolescente","Lei Geral de Proteção de Dados","Código de Defesa do Internauta"], correta:1 },
+  { q:"Em que data a Lei nº 15.211 foi sancionada?", op:["17 de março de 2026","1º de janeiro de 2025","17 de setembro de 2025","25 de dezembro de 2025"], correta:2 },
+  { q:"Quando o Estatuto Digital da Criança e do Adolescente entra em vigor em todo o país?", op:["Imediatamente após a sanção","17 de março de 2026","No ano de 2030","Apenas após aprovação do Senado"], correta:1 },
+  { q:"Qual princípio deve ser sempre priorizado nos produtos digitais voltados a menores?", op:["O lucro da empresa","O melhor interesse da criança e do adolescente","A velocidade de carregamento do site","A quantidade de anúncios exibidos"], correta:1 },
+  { q:"Por padrão, como devem vir configuradas as opções de privacidade em apps usados por crianças?", op:["No nível mínimo de proteção","No nível mais protetivo disponível","Sem nenhuma configuração","Definidas apenas pela criança"], correta:1 },
+  { q:"A lei permite que um usuário comprove sua idade apenas clicando em 'sou maior de idade'?", op:["Sim, sempre","Não, a autodeclaração isolada é proibida para liberar conteúdo impróprio","Sim, mas só em jogos","Apenas aos finais de semana"], correta:1 },
+  { q:"O que são as chamadas 'caixas de recompensa' (loot boxes), proibidas em jogos para esse público?", op:["Prêmios físicos enviados pelo correio","Itens virtuais surpresa comprados sem saber o conteúdo","Caixas de som dos jogos","Recompensas por boas notas"], correta:1 },
+  { q:"A partir de que idade uma conta de rede social pode deixar de estar vinculada à conta de um responsável legal, segundo a lei?", op:["12 anos","14 anos","16 anos","18 anos"], correta:2 },
+  { q:"O que a lei proíbe em relação à publicidade direcionada a crianças?", op:["Qualquer tipo de propaganda em geral","O uso de perfilamento de dados pessoais para anúncios direcionados","Anúncios de livros e materiais escolares","Banners coloridos"], correta:1 },
+  { q:"Quais ferramentas a lei garante que pais e responsáveis possam usar?", op:["Apenas trocar a senha do filho","Mecanismos de supervisão parental, como controle de tempo de uso e privacidade","Ler todas as mensagens sem aviso","Excluir a conta da escola"], correta:1 },
+  { q:"Conteúdos pornográficos voltados ou acessíveis a menores são tratados pela lei como:", op:["Permitidos com aviso simples","Conteúdo impróprio que exige bloqueio de acesso por menores","Liberados após verificação de e-mail","Permitidos se forem educativos"], correta:1 },
+  { q:"O que os fornecedores devem fazer ao identificar conteúdo de exploração ou abuso sexual infantil em seus serviços?", op:["Ignorar se não houver denúncia formal","Remover e comunicar às autoridades competentes","Apenas reduzir o alcance da publicação","Aguardar ordem judicial em todos os casos"], correta:1 },
+  { q:"Quais dados podem ser usados pelas empresas quando coletados apenas para verificar a idade do usuário?", op:["Podem ser usados livremente para qualquer finalidade","Somente para a finalidade de verificação de idade","Para vender a terceiros","Para gerar propaganda personalizada"], correta:1 },
+  { q:"O que a lei proíbe quanto ao uso de tecnologias como realidade aumentada e análise emocional?", op:["Seu uso em qualquer aplicativo educacional","Seu uso para direcionar publicidade comercial a crianças e adolescentes","Seu uso em jogos de tabuleiro","Não há nenhuma restrição"], correta:1 },
+  { q:"Quem fiscaliza o cumprimento da Lei nº 15.211/2025 em todo o território nacional?", op:["Apenas a polícia local","Uma autoridade administrativa autônoma de proteção dos direitos de crianças e adolescentes no ambiente digital","Somente as próprias empresas de tecnologia","Os pais individualmente"], correta:1 },
+  { q:"Qual NÃO é uma penalidade prevista na lei para quem a descumprir?", op:["Advertência","Multa","Suspensão temporária das atividades","Aumento automático de impostos"], correta:3 },
+  { q:"Empresas com mais de 1 milhão de usuários menores de idade no Brasil devem publicar:", op:["Nada, é opcional","Relatórios de transparência semestrais em português","Apenas um aviso anual em inglês","Um vídeo institucional"], correta:1 },
+  { q:"O que a lei estabelece sobre o monitoramento de filhos pelos pais (produtos de monitoramento infantil)?", op:["É proibido em qualquer hipótese","Deve garantir a inviolabilidade dos dados captados e informar a criança sobre o monitoramento","Pode ser feito sem qualquer aviso à criança","Só é permitido para adolescentes acima de 16 anos"], correta:1 },
+  { q:"A regulamentação da lei pode criar mecanismos de vigilância em massa e indiscriminada?", op:["Sim, sempre que necessário","Não, isso é expressamente vedado pela própria lei","Apenas em casos de emergência nacional","Apenas para redes sociais"], correta:1 },
+  { q:"Qual é o principal objetivo do projeto 'Cultura Digital — O Guardião da Tela'?", op:["Vender produtos digitais","Ensinar, de forma acessível, sobre o ECA Digital e a cidadania digital", "Substituir os professores", "Bloquear o acesso à internet na escola"], correta:1 },
+];
+
+/* ---------------------------------------------------------
+   2) UTILITÁRIOS
+--------------------------------------------------------- */
+const PALETTE = [
+  ["#0a1f5c","#2952c4"], ["#e63946","#ff5d6c"], ["#ffc726","#e8a800"],
+  ["#13338f","#1c3aa6"], ["#b3192a","#e63946"], ["#0a1f5c","#ffc726"]
+];
+
+function hashSeed(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h<<5) - h + str.charCodeAt(i); h |= 0; }
+  return Math.abs(h);
+}
+
+function wrapText(text, max){
+  const words = text.split(" ");
+  const lines = []; let cur = "";
+  words.forEach(w=>{
+    if((cur+" "+w).trim().length > max){ lines.push(cur.trim()); cur = w; }
+    else cur += " "+w;
+  });
+  if(cur.trim()) lines.push(cur.trim());
+  return lines.slice(0,3);
+}
+
+// Gera uma capa SVG "estilo HQ" exclusiva, de forma determinística a partir do título
+function generateCoverSVG(titulo, kind){
+  const seed = hashSeed(titulo + kind);
+  const pal = PALETTE[seed % PALETTE.length];
+  const flip = seed % 2 === 0;
+  const lines = wrapText(titulo.toUpperCase(), 16);
+  const rays = Array.from({length:14}).map((_,i)=>{
+    const ang = (i/14)*360;
+    return `<line x1="150" y1="190" x2="${150+260*Math.cos(ang*Math.PI/180)}" y2="${190+260*Math.sin(ang*Math.PI/180)}" stroke="rgba(255,255,255,.06)" stroke-width="6"/>`;
+  }).join("");
+  const dots = Array.from({length:24}).map((_,i)=>{
+    const x = (seed*7+i*37)%300, y = (seed*13+i*53)%200+150;
+    return `<circle cx="${x}" cy="${y}" r="${2+(i%3)}" fill="rgba(255,255,255,.10)"/>`;
+  }).join("");
+  const icon = kind==='podcast'
+    ? `<circle cx="150" cy="120" r="34" fill="#fff" opacity=".92"/><rect x="138" y="100" width="24" height="38" rx="12" fill="${pal[0]}"/><path d="M126 128 a24 24 0 0 0 48 0" stroke="${pal[0]}" stroke-width="5" fill="none"/><line x1="150" y1="152" x2="150" y2="164" stroke="${pal[0]}" stroke-width="5"/>`
+    : kind==='video'
+    ? `<circle cx="150" cy="120" r="36" fill="#fff" opacity=".92"/><path d="M138 102 L172 120 L138 138 Z" fill="${pal[0]}"/>`
+    : kind==='gibi'
+    ? `<path d="M150 78 L182 100 V146 C182 176 168 196 150 206 C132 196 118 176 118 146 V100 Z" fill="#fff" opacity=".95"/><text x="150" y="158" font-family="Poppins, Arial" font-weight="800" font-size="34" fill="${pal[0]}" text-anchor="middle">M7</text>`
+    : `<rect x="112" y="86" width="76" height="98" rx="6" fill="#fff" opacity=".95"/><rect x="122" y="100" width="56" height="6" fill="${pal[0]}" opacity=".5"/><rect x="122" y="114" width="56" height="6" fill="${pal[0]}" opacity=".35"/><rect x="122" y="128" width="40" height="6" fill="${pal[0]}" opacity=".35"/>`;
+
+  const titleY = 250;
+  const titleLines = lines.map((l,i)=>`<tspan x="150" dy="${i===0?0:22}">${l}</tspan>`).join("");
+
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Capa: ${titulo}">
+    <defs>
+      <linearGradient id="g${seed}" x1="0" y1="0" x2="${flip?1:0}" y2="${flip?0:1}">
+        <stop offset="0%" stop-color="${pal[1]}"/><stop offset="100%" stop-color="${pal[0]}"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#g${seed})"/>
+    ${rays}${dots}
+    <rect x="0" y="0" width="300" height="400" fill="none" stroke="#ffc726" stroke-width="6"/>
+    <rect x="14" y="14" width="272" height="372" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+    ${icon}
+    <text x="150" y="${titleY}" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="19" fill="#fff" text-anchor="middle" style="text-shadow:0 2px 4px rgba(0,0,0,.4)">${titleLines}</text>
+    <text x="150" y="378" font-family="Poppins, Arial" font-weight="700" font-size="11" letter-spacing="2" fill="#ffc726" text-anchor="middle" opacity=".85">CULTURA DIGITAL · M7</text>
+  </svg>`;
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* ---------------------------------------------------------
+   3) FAVORITOS (localStorage)
+--------------------------------------------------------- */
+const FAV_KEY = 'cd_guardiao_favoritos';
+function getFavs(){ try{ return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }catch(e){ return []; } }
+function setFavs(arr){ localStorage.setItem(FAV_KEY, JSON.stringify(arr)); }
+function isFav(id){ return getFavs().includes(id); }
+function toggleFav(id, label){
+  let favs = getFavs();
+  if(favs.includes(id)){ favs = favs.filter(f=>f!==id); toast('Removido dos favoritos'); }
+  else { favs.push(id); toast('❤️ Adicionado aos favoritos: '+label); }
+  setFavs(favs);
+  document.querySelectorAll(`[data-favid="${id}"]`).forEach(b=>b.classList.toggle('active', favs.includes(id)));
+}
+
+/* ---------------------------------------------------------
+   4) RENDERIZAÇÃO DE CARDS
+--------------------------------------------------------- */
+function mediaCard({id, titulo, desc, kind, drive, badge}){
+  const fav = isFav(id);
+  const playerId = `player-${id}`;
+  let actions = '';
+  if(kind === 'livro'){
+    actions = `
+      <div class="media-actions">
+        <button class="action-primary" onclick="openModal('${escapeAttr(titulo)}','${drive.preview}')">📖 Ler online</button>
+        <a class="action-ghost" href="${drive.download}" target="_blank" rel="noopener">⬇️ Baixar PDF</a>
+      </div>`;
+  } else if(kind === 'video'){
+    actions = `
+      <div class="embed-panel" id="${playerId}-wrap" style="display:none;">
+        <iframe src="${drive.preview}" allow="autoplay" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="media-actions">
+        <button class="action-primary" onclick="toggleEmbed('${playerId}-wrap', this)">▶️ Assistir</button>
+        <button class="action-ghost" onclick="openModal('${escapeAttr(titulo)}','${drive.preview}')">⛶ Tela cheia</button>
+        <a class="action-ghost" href="${drive.download}" target="_blank" rel="noopener">⬇️</a>
+      </div>`;
+  } else if(kind === 'podcast'){
+    actions = `
+      <div class="embed-panel" id="${playerId}-wrap" style="display:none;">
+        <iframe class="podcast-iframe" src="${drive.preview}" allow="autoplay" loading="lazy"></iframe>
+      </div>
+      <div class="media-actions">
+        <button class="action-primary" onclick="toggleEmbed('${playerId}-wrap', this)">🎧 Ouvir / assistir</button>
+        <a class="action-ghost" href="${drive.download}" target="_blank" rel="noopener">⬇️ Baixar</a>
+      </div>`;
+  } else if(kind === 'gibi'){
+    actions = `
+      <div class="media-actions">
+        <button class="action-primary" onclick="openModal('${escapeAttr(titulo)}','${drive.preview}')">📖 Ler online</button>
+        <a class="action-ghost" href="${drive.download}" target="_blank" rel="noopener">⬇️ Baixar</a>
+      </div>`;
+  }
+
+  return `
+  <article class="media-card reveal in" data-search="${escapeAttr(titulo.toLowerCase())}">
+    <div class="cover-wrap">
+      <span class="media-type-badge">${badge}</span>
+      <button class="fav-btn ${fav?'active':''}" data-favid="${id}" aria-label="Favoritar" onclick="toggleFav('${id}','${escapeAttr(titulo)}')">${fav?'❤️':'🤍'}</button>
+      ${generateCoverSVG(titulo, kind)}
+    </div>
+    <div class="media-body">
+      <h3>${titulo}</h3>
+      ${desc ? `<p class="desc">${desc}</p>` : ''}
+      ${actions}
+    </div>
+  </article>`;
+}
+function escapeAttr(s){ return String(s).replace(/'/g,"&#39;").replace(/"/g,"&quot;"); }
+window.toggleEmbed = function(wrapId, btn){
+  const el = document.getElementById(wrapId);
+  const showing = el.style.display !== 'none';
+  el.style.display = showing ? 'none' : 'block';
+  if(btn) btn.textContent = showing ? (wrapId.includes('podcast')?'🎧 Ouvir / assistir':'▶️ Assistir') : '⏸ Ocultar player';
+};
+window.toggleFav = toggleFav;
+
+function renderGrid(targetId, items){
+  document.getElementById(targetId).innerHTML = items.length
+    ? items.map(mediaCard).join('')
+    : `<div class="empty-state" style="grid-column:1/-1;"><div class="em">🔍</div><p>Nenhum item encontrado.</p></div>`;
+}
+
+function buildAll(){
+  const livroItems = LIVROS.map(l=>({id:l.id, titulo:l.titulo, desc:l.resumo, kind:'livro', drive:l.drive, badge:'Livro'}));
+  const videoItems = VIDEOS.map(v=>({id:v.id, titulo:v.titulo, desc:v.desc, kind:'video', drive:v.drive, badge:'Vídeo'}));
+  const podItems = PODCASTS.map(p=>({id:p.id, titulo:p.titulo, desc:p.desc, kind:'podcast', drive:p.drive, badge:'Podcast'}));
+
+  renderGrid('bibliotecaGrid', livroItems);
+  renderGrid('videosGrid', videoItems);
+  renderGrid('podcastsGrid', podItems);
+  renderGrid('previewGrid', [...livroItems, ...videoItems.slice(0,1), ...podItems.slice(0,1)].slice(0,3));
+
+  // Turmas
+  const colors = ['#0a1f5c','#13338f','#2952c4','#e63946','#b3192a','#ffc726'];
+  const tNames = Object.keys(TURMAS);
+  document.getElementById('turmasGrid').innerHTML = tNames.map((key,i)=>{
+    const t = TURMAS[key];
+    return `<button class="turma-tile reveal in" data-search="${t.nome.toLowerCase()}" onclick="openTurma('${key}')">
+      <div class="badge-ano" style="background:${colors[i%colors.length]}">${t.nome.split(' ')[0].replace('º','')}</div>
+      <h4>${t.nome}</h4><span>${t.ids.length} gibi${t.ids.length>1?'s':''}</span>
+    </button>`;
+  }).join('');
+
+  // Estatísticas hero
+  document.getElementById('statLivros').textContent = LIVROS.length;
+  document.getElementById('statVideos').textContent = VIDEOS.length;
+  document.getElementById('statTurmas').textContent = tNames.length;
+  const totalGibis = tNames.reduce((acc,k)=>acc+TURMAS[k].ids.length,0);
+  document.getElementById('statGibis').textContent = totalGibis;
+}
+
+window.openTurma = function(key){
+  const t = TURMAS[key];
+  if(!t) return;
+  document.getElementById('turmaTitulo').textContent = t.nome;
+  document.getElementById('turmaSubtitulo').textContent = `Galeria de gibis produzidos pela turma ${t.nome}`;
+  const items = t.ids.map((id,i)=>({
+    id:`${key}-gibi-${i}`,
+    titulo: TURMA_NAMES_GIBI[(hashSeed(key+i)) % TURMA_NAMES_GIBI.length] + ` — ${t.nome}`,
+    kind:'gibi', drive:drive(id), badge:'Gibi'
+  }));
+  renderGrid('turmaGibisGrid', items);
+  goTo('turma-detalhe', true);
+};
+
+/* ---------------------------------------------------------
+   5) MODAL VIEWER
+--------------------------------------------------------- */
+window.openModal = function(title, src){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = `<iframe src="${src}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+};
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  document.getElementById('modalBody').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------------------------------------------------------
+   6) NAVEGAÇÃO (SPA por hash)
+--------------------------------------------------------- */
+const PAGES = ['inicio','biblioteca','videos','podcasts','turmas','turma-detalhe','interativa','favoritos'];
+window.goTo = function(page, skipHash){
+  if(!PAGES.includes(page)) page = 'inicio';
+  PAGES.forEach(p=>{
+    const el = document.getElementById('page-'+p);
+    if(el) el.classList.toggle('active', p===page);
+  });
+  document.querySelectorAll('nav.main-nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  if(page === 'favoritos') renderFavoritos();
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant':'auto'});
+  if(!skipHash) history.replaceState(null,'','#'+page);
+  document.getElementById('mainNav').classList.remove('open');
+};
+
+document.querySelectorAll('nav.main-nav button[data-page]').forEach(btn=>{
+  btn.addEventListener('click', ()=>goTo(btn.dataset.page));
+});
+
+function renderFavoritos(){
+  const favs = getFavs();
+  const all = [
+    ...LIVROS.map(l=>({id:l.id, titulo:l.titulo, desc:l.resumo, kind:'livro', drive:l.drive, badge:'Livro'})),
+    ...VIDEOS.map(v=>({id:v.id, titulo:v.titulo, desc:v.desc, kind:'video', drive:v.drive, badge:'Vídeo'})),
+    ...PODCASTS.map(p=>({id:p.id, titulo:p.titulo, desc:p.desc, kind:'podcast', drive:p.drive, badge:'Podcast'})),
+  ];
+  renderGrid('favoritosGrid', all.filter(i=>favs.includes(i.id)));
+}
+document.getElementById('favToggleBtn').addEventListener('click', ()=>goTo('favoritos'));
+
+document.getElementById('hamburgerBtn').addEventListener('click', ()=>{
+  document.getElementById('mainNav').classList.toggle('open');
+});
+
+/* ---------------------------------------------------------
+   7) BUSCA E FILTROS
+--------------------------------------------------------- */
+function filterCards(containerId, query){
+  const q = query.trim().toLowerCase();
+  document.querySelectorAll(`#${containerId} [data-search]`).forEach(card=>{
+    card.style.display = !q || card.dataset.search.includes(q) ? '' : 'none';
+  });
+}
+document.getElementById('bibSearch').addEventListener('input', e=>filterCards('bibliotecaGrid', e.target.value));
+document.getElementById('vidSearch').addEventListener('input', e=>filterCards('videosGrid', e.target.value));
+document.getElementById('turmaSearch').addEventListener('input', e=>filterCards('turmasGrid', e.target.value));
+
+document.getElementById('searchToggle').addEventListener('click', ()=>{
+  const wrap = document.getElementById('searchWrap');
+  wrap.classList.toggle('open');
+  if(wrap.classList.contains('open')) document.getElementById('globalSearch').focus();
+});
+document.getElementById('globalSearch').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase();
+  if(q.length < 2) return;
+  // Busca global: leva o usuário à biblioteca filtrada
+  goTo('biblioteca');
+  document.getElementById('bibSearch').value = e.target.value;
+  filterCards('bibliotecaGrid', q);
+});
+
+/* ---------------------------------------------------------
+   8) TEMA CLARO / ESCURO
+--------------------------------------------------------- */
+const THEME_KEY = 'cd_guardiao_theme';
+function applyTheme(t){
+  document.documentElement.classList.toggle('dark', t==='dark');
+  document.getElementById('themeToggle').textContent = t==='dark' ? '☀️' : '🌙';
+  localStorage.setItem(THEME_KEY, t);
+}
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const cur = document.documentElement.classList.contains('dark') ? 'dark':'light';
+  applyTheme(cur==='dark' ? 'light':'dark');
+});
+(function initTheme(){
+  const saved = localStorage.getItem(THEME_KEY);
+  const prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefers ? 'dark':'light'));
+})();
+
+/* ---------------------------------------------------------
+   9) SCROLL: progresso, parallax, reveal, voltar ao topo
+--------------------------------------------------------- */
+const progressBar = document.getElementById('progressBar');
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = pct + '%';
+  backToTop.classList.toggle('show', h.scrollTop > 500);
+
+  const shield = document.getElementById('parallaxShield');
+  if(shield){ shield.style.transform = `translateY(${h.scrollTop*0.12}px)`; }
+  const grid = document.getElementById('heroGrid');
+  if(grid){ grid.style.transform = `translateY(${h.scrollTop*0.06}px)`; }
+}, {passive:true});
+backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, {threshold:.12});
+function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(el=>observer.observe(el)); }
+
+/* ---------------------------------------------------------
+   10) QUIZ + GAMIFICAÇÃO + CERTIFICADO
+--------------------------------------------------------- */
+let quizState = { idx:0, answers:[], started:false, finished:false };
+
+function renderQuizStart(){
+  document.getElementById('quizShell').innerHTML = `
+    <div class="quiz-start">
+      <div style="font-size:3rem; margin-bottom:14px;">🛡️</div>
+      <h3 style="font-size:1.3rem; margin-bottom:10px;">Pronto(a) para o desafio?</h3>
+      <p style="color:var(--text-muted); max-width:480px; margin:0 auto 26px;">São 20 perguntas sobre a Lei nº 15.211/2025. Ao final você recebe sua pontuação, uma medalha e pode baixar um certificado virtual.</p>
+      <button class="btn btn-primary" id="startQuizBtn">🚀 Começar o Quiz</button>
+    </div>`;
+  document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+}
+
+function startQuiz(){
+  quizState = { idx:0, answers:[], started:true, finished:false };
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const i = quizState.idx;
+  const item = QUIZ[i];
+  const pct = (i/QUIZ.length)*100;
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizShell').innerHTML = `
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-meta"><span>Pergunta ${i+1} de ${QUIZ.length}</span><span id="quizScoreLive">Acertos: ${quizState.answers.filter(a=>a.correct).length}</span></div>
+    <div class="quiz-question">${item.q}</div>
+    <div class="quiz-options" id="quizOptions">
+      ${item.op.map((opt,oi)=>`<button class="quiz-opt" data-oi="${oi}"><span class="letter">${letters[oi]}</span><span>${opt}</span></button>`).join('')}
+    </div>
+  `;
+  document.querySelectorAll('#quizOptions .quiz-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>answerQuiz(parseInt(btn.dataset.oi)));
+  });
+}
+
+function answerQuiz(oi){
+  const item = QUIZ[quizState.idx];
+  const correct = oi === item.correta;
+  quizState.answers.push({oi, correct});
+  document.querySelectorAll('#quizOptions .quiz-opt').forEach((btn,bi)=>{
+    btn.disabled = true;
+    if(bi === item.correta) btn.classList.add('correct');
+    else if(bi === oi) btn.classList.add('wrong');
+  });
+  setTimeout(()=>{
+    if(quizState.idx < QUIZ.length-1){ quizState.idx++; renderQuizQuestion(); }
+    else { quizState.finished = true; renderQuizResult(); }
+  }, 850);
+}
+
+function renderQuizResult(){
+  const score = quizState.answers.filter(a=>a.correct).length;
+  const pct = Math.round((score/QUIZ.length)*100);
+  let medal = null;
+  if(pct>=90) medal = 'ouro'; else if(pct>=75) medal = 'prata'; else if(pct>=50) medal = 'bronze';
+
+  document.getElementById('quizShell').innerHTML = `
+    <div class="quiz-result">
+      <div class="score-circle"><strong>${pct}%</strong><span>${score}/${QUIZ.length} acertos</span></div>
+      <h3 style="font-size:1.3rem;">${medal ? 'Parabéns, Guardião(ã) da Tela! 🎉' : 'Quase lá! Continue estudando 💪'}</h3>
+      <p style="color:var(--text-muted); max-width:480px; margin:10px auto 0;">${medalMessage(pct)}</p>
+      <div class="medal-row">
+        <div class="medal ${pct>=50?'earned':''}"><div class="em">🥉</div><p>Explorador Digital</p></div>
+        <div class="medal ${pct>=75?'earned':''}"><div class="em">🥈</div><p>Guardião Digital</p></div>
+        <div class="medal ${pct>=90?'earned':''}"><div class="em">🥇</div><p>Mestre da Cidadania Digital</p></div>
+      </div>
+      <div style="margin-top:20px; display:flex; flex-direction:column; gap:12px; align-items:center;">
+        <input type="text" id="certNameInput" placeholder="Seu nome para o certificado">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn btn-primary" id="downloadCertBtn">🏅 Baixar certificado virtual</button>
+          <button class="btn btn-ghost" id="retryQuizBtn" style="color:var(--text); border-color:var(--border);">🔁 Refazer quiz</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('retryQuizBtn').addEventListener('click', startQuiz);
+  document.getElementById('downloadCertBtn').addEventListener('click', ()=>generateCertificate(pct, score, medal));
+}
+
+function medalMessage(pct){
+  if(pct>=90) return 'Você dominou o Estatuto Digital da Criança e do Adolescente. Continue espalhando essa cultura de proteção!';
+  if(pct>=75) return 'Você já entende muito bem seus direitos e deveres no ambiente digital.';
+  if(pct>=50) return 'Bom começo! Releia a Biblioteca Digital e os vídeos para aprofundar seus conhecimentos.';
+  return 'Visite a Biblioteca Digital e os vídeos educativos e tente novamente — você consegue!';
+}
+
+function generateCertificate(pct, score, medal){
+  const nameInput = document.getElementById('certNameInput');
+  const name = (nameInput && nameInput.value.trim()) || 'Guardião(ã) da Tela';
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200; canvas.height = 850;
+  const ctx = canvas.getContext('2d');
+
+  // fundo
+  const grad = ctx.createLinearGradient(0,0,1200,850);
+  grad.addColorStop(0,'#0a1f5c'); grad.addColorStop(.55,'#13338f'); grad.addColorStop(1,'#060f33');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,1200,850);
+
+  // moldura
+  ctx.strokeStyle = '#ffc726'; ctx.lineWidth = 8; ctx.strokeRect(30,30,1140,790);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.strokeRect(50,50,1100,750);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffc726'; ctx.font = '700 22px Arial'; ctx.fillText('EREM PROFESSOR MÁRIO SETTE', 600, 130);
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 46px Arial'; ctx.fillText('CERTIFICADO DIGITAL', 600, 195);
+  ctx.font = '600 22px Arial'; ctx.fillStyle = 'rgba(255,255,255,.85)';
+  ctx.fillText('Cultura Digital — O Guardião da Tela', 600, 232);
+
+  ctx.font = '400 20px Arial'; ctx.fillText('Certificamos que', 600, 320);
+  ctx.font = '800 44px Arial'; ctx.fillStyle = '#ffc726'; ctx.fillText(name, 600, 380);
+  ctx.font = '400 21px Arial'; ctx.fillStyle = 'rgba(255,255,255,.9)';
+  ctx.fillText('concluiu o Quiz sobre a Lei nº 15.211/2025 (Estatuto Digital da', 600, 430);
+  ctx.fillText('Criança e do Adolescente) com aproveitamento de', 600, 460);
+  ctx.font = '800 38px Arial'; ctx.fillStyle = '#ffffff'; ctx.fillText(`${pct}% (${score}/${QUIZ.length} acertos)`, 600, 515);
+
+  const medalEmoji = medal==='ouro'?'🥇':medal==='prata'?'🥈':medal==='bronze'?'🥉':'🛡️';
+  const medalLabel = medal==='ouro'?'Mestre da Cidadania Digital':medal==='prata'?'Guardião Digital':medal==='bronze'?'Explorador Digital':'Participante';
+  ctx.font = '64px Arial'; ctx.fillText(medalEmoji, 600, 610);
+  ctx.font = '700 24px Arial'; ctx.fillStyle = '#ffc726'; ctx.fillText(medalLabel, 600, 650);
+
+  ctx.font = '400 16px Arial'; ctx.fillStyle = 'rgba(255,255,255,.6)';
+  ctx.fillText('Emitido em ' + new Date().toLocaleDateString('pt-BR') + ' · Projeto baseado na Lei nº 15.211/2025', 600, 740);
+  ctx.font = '800 30px Arial'; ctx.fillStyle = '#ffffff'; ctx.fillText('M7', 600, 790);
+
+  const link = document.createElement('a');
+  link.download = `certificado-guardiao-da-tela-${name.replace(/\s+/g,'-').toLowerCase()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  toast('🏅 Certificado baixado com sucesso!');
+}
+
+/* ---------------------------------------------------------
+   11) PWA LEVE (manifest dinâmico + cache simples best-effort)
+--------------------------------------------------------- */
+(function setupPWA(){
+  try{
+    const manifest = {
+      name: "Cultura Digital - O Guardião da Tela",
+      short_name: "Guardião da Tela",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0a1f5c",
+      theme_color: "#0a1f5c",
+      icons: [{
+        src: "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 20 V50 C92 76 74 92 50 98 C26 92 8 76 8 50 V20 Z' fill='%230a1f5c'/><text x='50' y='62' font-family='Arial' font-weight='900' font-size='42' fill='%23ffc726' text-anchor='middle'>M7</text></svg>`),
+        sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any"
+      }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+    const link = document.createElement('link');
+    link.rel = 'manifest'; link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  }catch(e){ /* PWA é um recurso opcional; falhas não afetam o site */ }
+})();
+
+/* ---------------------------------------------------------
+   12) INICIALIZAÇÃO
+--------------------------------------------------------- */
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+buildAll();
+renderQuizStart();
+observeReveals();
+
+// roteamento inicial por hash
+const initialPage = (location.hash || '#inicio').replace('#','');
+if(PAGES.includes(initialPage) && initialPage !== 'turma-detalhe') goTo(initialPage, true);
+
+// observa novos elementos revelados após troca de página
+const navObserver = new MutationObserver(()=>observeReveals());
+navObserver.observe(document.getElementById('main'), {childList:true, subtree:true});
+
+})();
+</script>
+</body>
+</html>
